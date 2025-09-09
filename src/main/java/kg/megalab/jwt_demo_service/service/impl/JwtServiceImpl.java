@@ -96,8 +96,10 @@ public class JwtServiceImpl implements JwtService {
      */
     private Key getSigningKey() {
         byte[] keyBytes = Decoders.BASE64.decode(jwtSigningKey);
+
         return Keys.hmacShaKeyFor(keyBytes);
     }
+
 
 
     private Claims extractAllClaims(String token) {

@@ -9,6 +9,7 @@ import kg.megalab.jwt_demo_service.service.JwtService;
 import kg.megalab.jwt_demo_service.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -36,6 +37,21 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         userService.save(user);
 
         String jwt = jwtService.generateToken(user);
+        return new JwtAuthenticationResponse(jwt);
+    }
+
+    @Override
+    public JwtAuthenticationResponse signIn(SignUpRequest signUpRequest) {
+        authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
+                signUpRequest.getUsername(),
+                signUpRequest.getPassword()
+        ));
+
+        var user = userService
+                .userDetailsService()
+                .loadUserByUsername(signUpRequest.getUsername());
+
+        var jwt = jwtService.generateToken(user);
         return new JwtAuthenticationResponse(jwt);
     }
 }

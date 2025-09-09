@@ -1,5 +1,6 @@
 package kg.megalab.jwt_demo_service.controller;
 
+import jakarta.validation.Valid;
 import kg.megalab.jwt_demo_service.dto.JwtAuthenticationResponse;
 import kg.megalab.jwt_demo_service.dto.SignUpRequest;
 import kg.megalab.jwt_demo_service.service.AuthenticationService;
@@ -20,5 +21,10 @@ public class AuthController {
     @PostMapping("/sign-up")
     public JwtAuthenticationResponse signUp(@RequestBody SignUpRequest signUpRequest){
         return authenticationService.singUp(signUpRequest);
+    }
+
+    @PostMapping("/sign-in")
+    public JwtAuthenticationResponse signIn(@Valid @RequestBody SignUpRequest signUpRequest){
+        return authenticationService.signIn(signUpRequest);
     }
 }
