@@ -28,11 +28,14 @@ public class UserServiceImpl implements UserService {
 
     }
 
+
     public User getByUsername(String username) {
         return userRepo.findByUsername(username)
                 .orElseThrow(() -> new UsernameNotFoundException("Пользователь не найден"));
 
     }
+
+
 
 
 }
